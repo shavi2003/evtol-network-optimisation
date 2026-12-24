@@ -1,0 +1,38 @@
+[
+  {
+    "id": "S01",
+    "title": "DfT TAG Data Book v2.03",
+    "url": "https://webarchive.nationalarchives.gov.uk/ukgwa/20261105184802id_/https://assets.publishing.service.gov.uk/media/6a576e102f6185941a9a6569/tag-data-book-v2-03.xlsm",
+    "exact_location": "A1.3.1 F47/F48; Annual Parameters D78/D80, AA78/AA81; A1.1.1 D25:D27"
+  },
+  {
+    "id": "S02",
+    "title": "DfT TAG A1.3 User and Provider Impacts",
+    "url": "https://assets.publishing.service.gov.uk/media/6a034015e71c4cdf4026baae/tag-unit-a1-3-user-and-provider-impacts.pdf",
+    "exact_location": "Sections 4.3-4.5, pp.15-16"
+  },
+  {
+    "id": "S04",
+    "title": "DfT TAG A5.2 Aviation Appraisal",
+    "url": "https://assets.publishing.service.gov.uk/media/6899e2b43080e72710b2e34f/tag-unit-a5-2-aviation-appraisal.pdf",
+    "exact_location": "Sections 3.2.8-3.2.11, p.7"
+  },
+  {
+    "id": "S14",
+    "title": "DESNZ Valuation of energy use and greenhouse gas emissions for appraisal",
+    "url": "https://assets.publishing.service.gov.uk/media/6ae370c5d22fc5fecb3eb800/valuation-of-energy-use-and-greenhouse-gas-emissions-for-appraisal.pdf",
+    "exact_location": "Sections 3.3-3.7, pp.10-11"
+  },
+  {
+    "id": "S15",
+    "title": "DESNZ energy and emissions appraisal data October 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6ae35a4b83b993d8d93eb791/data_tables_1-18-oct-2026.xlsx",
+    "exact_location": "Table 9 B5, C24/F24/I24; Notes B7"
+  },
+  {
+    "id": "S13",
+    "title": "HM Treasury response to discount rate review October 2026",
+    "url": "https://www.gov.uk/government/publications/green-book-discount-rate-review-2026/green-book-discount-rate-review-hm-treasury-response",
+    "exact_location": "Introduction, Box 1.A"
+  }
+]

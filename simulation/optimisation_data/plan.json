@@ -1,0 +1,49 @@
+{
+  "screen_reps": 12,
+  "confirm_reps": 80,
+  "invalid": [
+    {
+      "id": "F10_S2_reference_T15",
+      "reason": "All aircraft initially occupy stands; fleet exceeds them."
+    },
+    {
+      "id": "F10_S2_reference_T30",
+      "reason": "All aircraft initially occupy stands; fleet exceeds them."
+    },
+    {
+      "id": "F10_S2_distributed_T15",
+      "reason": "All aircraft initially occupy stands; fleet exceeds them."
+    },
+    {
+      "id": "F10_S2_distributed_T30",
+      "reason": "All aircraft initially occupy stands; fleet exceeds them."
+    },
+    {
+      "id": "F12_S2_reference_T15",
+      "reason": "All aircraft initially occupy stands; fleet exceeds them."
+    },
+    {
+      "id": "F12_S2_reference_T30",
+      "reason": "All aircraft initially occupy stands; fleet exceeds them."
+    },
+    {
+      "id": "F12_S2_distributed_T15",
+      "reason": "All aircraft initially occupy stands; fleet exceeds them."
+    },
+    {
+      "id": "F12_S2_distributed_T30",
+      "reason": "All aircraft initially occupy stands; fleet exceeds them."
+    }
+  ],
+  "expanded_after_no_feasible": true,
+  "shortlisted": [
+    "F14_S5_distributed_T15",
+    "F16_S5_distributed_T15",
+    "F16_S6_distributed_T15",
+    "F14_S5_double_T15",
+    "F8_S4_reference_T30"
+  ],
+  "design_demand_per_hour": 36,
+  "original_baseline": "F8_S4_reference_T30",
+  "note": "Joint finite grid; screening and confirmation seeds are disjoint. No global optimum claim."
+}

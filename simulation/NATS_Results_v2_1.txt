@@ -1,0 +1,47 @@
+NATS CAPACITY STUDY V2 — EXECUTED RESULTS
+=========================================
+Physical aircraft, energy and M/M/1/K mechanisms retained; no financial analysis.
+
+NEW BATCHES
+336 initial screening runs + 96 expanded screening runs + 400 fresh confirmation
+runs + 150 fresh baseline demand-sweep runs = 982 runs in the final study design.
+An earlier 80-run baseline-only confirmation is retained as an unused preliminary
+check; it is not pooled with final confirmation or counted in the 982 design.
+Initial 28 configurations all failed the 95% timely-departure screening requirement.
+The search therefore expanded resources rather than lowering service targets.
+
+INDEPENDENT CONFIRMATION: 80 RUNS PER SHORTLISTED CONFIGURATION
+Rates: 36 offered passengers/hour for 10 h; observation continues to 12 h.
+All offered passengers remain in completion and timely-service denominators.
+F8_S4_reference_T30: completion 98.75%; depart within 60 min 74.49% [73.26, 75.73]; observed mean waiting 51.81 min; J=0.9659; eligible=False.
+F14_S5_distributed_T15: completion 99.79%; depart within 60 min 96.51% [96.05, 96.95]; observed mean waiting 23.07 min; J=1.1795; eligible=True.
+F14_S5_double_T15: completion 99.73%; depart within 60 min 99.10% [98.91, 99.27]; observed mean waiting 17.76 min; J=1.4907; eligible=True.
+F16_S5_distributed_T15: completion 99.59%; depart within 60 min 96.59% [96.10, 97.02]; observed mean waiting 22.29 min; J=1.2387; eligible=True.
+F16_S6_distributed_T15: completion 99.86%; depart within 60 min 96.75% [96.26, 97.19]; observed mean waiting 21.24 min; J=1.2969; eligible=True.
+
+Lowest reference score among confirmed feasible candidates: F14_S5_distributed_T15.
+This is also preferred under the three other declared discrete preference scenarios.
+On the plotted waiting-weight slice, two chargers/port become preferable at about 83.4% weight on waiting.
+This switching value is estimated from confirmation means, not an empirical passenger preference.
+
+FRESH BASELINE DEMAND SWEEP
+None of the tested rates 12, 24, 36, 48 or 72 passengers/hour satisfies both
+95% service confirmation criteria under the original network and schedule.
+This does not establish zero capacity: it shows those specific requirements
+are not met at the tested operating points.
+
+RETAINED OVERLOAD STUDY: 1,000 CONFIRMATION RUNS PER RATE
+36/h: overload 1.2% [0.62, 2.09]; observed mean waiting 53.13 min [52.56, 53.71].
+48/h: overload 88.8% [86.68, 90.69]; observed mean waiting 86.05 min [85.30, 86.82].
+120/h: overload 100.0% [99.63, 100.00]; observed mean waiting 251.98 min [251.52, 252.45].
+
+INTERPRETATION
+The balanced weights 1/4 each are an explicit equal-reference-swing benchmark,
+not calibrated NATS preferences. References: 60 min, 8 aircraft, 16 stands, 3 chargers.
+Completion and timely service are requirements before scoring, not arbitrary penalties.
+CI values quantify Monte Carlo uncertainty under fixed assumptions. Their confidence
+does not include real-world demand, battery ageing, cost or preference uncertainty.
+No passenger abandonment is implemented. No infinite simulation is required.
+A finite K aircraft queue cannot diverge; operational backlog and unmet service matter.
+The 70 physical, mathematical and optimisation tests passed; the executed notebook reruns them.
+Legacy raw score fields are historical only. Current notebook imports calculate_cost directly.

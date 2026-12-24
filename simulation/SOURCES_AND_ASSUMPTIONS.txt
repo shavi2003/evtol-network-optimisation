@@ -1,0 +1,203 @@
+FINAL VERSION NOTE
+Historical score weights below are superseded by the dimensionless objective in optimisation.py. Physical evidence and assumptions are retained. No empirical preference weights have been obtained.
+
+NATS AIRCRAFT-QUEUE SIMULATOR: EVIDENCE REGISTER
+==========================================
+Prepared 15 October 2026. Historical design targets remain historical targets.
+Sources distinguish external facts, external study assumptions and project choices.
+
+1. AIRCRAFT REFERENCE — ARCHER MIDNIGHT
+Archer Aviation, Q3 2022 shareholder letter, p.5 and footnote 3:
+https://www.sec.gov/Archives/edgar/data/1824502/000162828022029481/q32022exhibit991.htm
+Supports the historical design of one pilot plus four passengers and an approximately
+10-minute charging target following a 20-mile flight. The latter does not mean a
+full battery recharge in ten minutes and does not establish repeated-mission data.
+Four passenger seats define the illustrative common aircraft type.
+The source does not establish the 100 kWh battery, 120 kW power, energy law or 200 km/h speed for this model.
+The simulator is a generic four-seat eVTOL example, not a calibrated Midnight model.
+
+2. VERTIPORT HANDLING ASSUMPTIONS
+NASA technical report, vertiport analysis, 2020, Table 1, p.9:
+https://ntrs.nasa.gov/citations/20205001421
+Direct report:
+https://ntrs.nasa.gov/api/citations/20205001421/downloads/AIAA_Vertiport_Analysis_final_20200507.pdf?attachment=true
+The study assumes 60 s arrival pad use, 60 s departure pad use, 120 s combined
+taxi-in/taxi-out, and 60 s per passenger for loading and unloading.
+The model adopts those research assumptions and splits transfer time equally.
+NASA's flight-speed and charging assumptions are NOT our 200 km/h and 10-minute
+charging comparison. These are not measured modern eVTOL operating distributions.
+
+3. OUR SCENARIO INPUTS — NO MEASURED SOURCE CLAIMED
+Four hypothetical vertiports; eight aircraft; four stands each; 30 km directed routes;
+200 km/h constant cruise speed; 100 kWh battery; 8 kWh vertical-flight energy;
+0.4 kWh/km cruise energy; 120 kW constant grid charger; efficiency 1;
+15% reserve; charge trigger 60%; charge target 90%; chargers A=2, B=0, C=1, D=0;
+30-minute services per directed route; staggered starting times; 3-minute following
+headway; maximum assignment delay 30 minutes; decisions every 0.5 minutes;
+36 passengers/hour network demand with uniform route shares and Poisson arrivals;
+10-hour arrival period and 12-hour observation; 95% completion and 95% departure
+within 60 minutes as illustrative criteria. All are editable modelling choices.
+
+Energy for 30 km = 8 + 0.4*30 = 20 kWh.
+Linear recharge time for 20 kWh at 120 kW and efficiency 1 = 10 minutes.
+Recharging 30% to 90% takes 30 minutes, not ten. The model restores actual energy
+to its target; it does not blindly apply a fixed ten minutes after every flight.
+Efficiency below 1 increases grid energy/time. No charge taper, degradation, battery
+temperature, payload sensitivity, auxiliary energy or measurement uncertainty is fitted.
+
+4. EXACT M/M/1/K QUEUE
+MIT Urban Operations Research, section 4.6.3:
+https://web.mit.edu/urban_or_book/www/book/chapter4/4.6.3.html
+Supports finite-capacity birth/death equations, geometric stationary probabilities,
+blocking, admitted arrival rate and finite-queue performance measures.
+K includes the job in service. The finite chain has a stationary distribution for
+positive rates at rho below, equal to and above 1. Admitted throughput, rather than
+offered arrival rate, belongs in Little's law for admitted-customer W and Wq.
+
+Earlier mathematical backbone supplied by the group:
+https://www.math.uchicago.edu/~may/VIGRE/VIGRE2011/REUPapers/Constantin.pdf
+The new notebook explicitly derives the finite boundary and rho=1 case rather than
+substituting a finite K into infinite M/M/1 formulas.
+
+5. SIMULATION IMPLEMENTATION
+SimPy basic concepts:
+https://simpy.readthedocs.io/en/stable/simpy_intro/basic_concepts.html
+Shared resources and request context managers:
+https://simpy.readthedocs.io/en/stable/topical_guides/resources.html
+Environment and run horizon:
+https://simpy.readthedocs.io/en/stable/topical_guides/environments.html
+Tested with SimPy 4.1.1, Python 3.9.9, NumPy 1.24.4, Matplotlib 3.9.4, SciPy 1.13.1.
+The aircraft pad queue, permits and central controller are our model, not built-in
+SimPy airport components. Both actual flights and the controlled Poisson test use
+the same FIFO one-capacity Resource and exponential service implementation.
+
+6. STATISTICAL INTERVALS
+NIST confidence limits for the mean:
+https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm
+Student-t intervals use independent replication means. Within-run passengers/jobs
+are dependent and are not treated as independent replications. Error bars are not
+guarantees and can extend beyond [0,1] for bounded metrics under this approximation.
+
+7. BUS/HEADWAY ANALOGY — SCOPE ONLY
+MIT public transportation course lecture:
+https://ocw.mit.edu/courses/1-258j-public-transportation-systems-spring-2017/45747c1e2881ec58cf72b1f4f99474dd_Tsn0xSQjo14.pdf
+For independent random arrivals and unrestricted boarding, the renewal waiting
+formula depends on both mean headway and its variance. The simulator does not substitute it
+for the finite-seat, queued passenger simulation. Timetable-aware passenger
+behaviour and decentralised/hybrid information are future comparisons.
+
+8. REGULATION AND ECONOMICS
+No regulatory rule is numerically implemented or represented as certified here.
+No fare, actual operating cost or profit data is used. A future UK case needs
+appropriate CAA/NATS airspace and operating constraints and empirical cost evidence.
+
+WHAT IS STILL MISSING
+Measured route demand and time-of-day patterns; energy per mission by payload and
+conditions; repeated charge curves and battery ageing; measured handling durations;
+airspace conflict/separation rules; charger reliability/grid limits; validated
+passenger waiting preferences and choice behaviour; actual fares and cost structure.
+The exact mathematical queue can verify code without filling these empirical gaps.
+
+ADDITIONAL ASSUMPTIONS IN THE AIRCRAFT-QUEUE VERSION
+===================================================
+The NASA60-second pad occupation value motivates our mean, NOT an exponential
+service distribution. Independent exponential takeoff/landing service is a new
+mathematical assumption needed for the second M. Each port uses the same mean
+for takeoff and landing; different ports may use different means.
+The first M is approximate for actual aircraft: Poisson passenger demand does
+not establish Poisson flight operations. Future permits and ground retries are
+explicit controller assumptions. N is real queued/in-service aircraft, R future
+permissions. Conservative N+R<=K is our rule, not a regulation.
+Arrival waiting is abstract airborne holding and now consumes configurable
+constant power. Mission energy remains a fixed departure debit; random pad-service
+duration does not change the fixed vertical-operation energy. Ground energy is
+omitted under a powered-down/externally supplied assumption. No physical holding
+pattern, emergency diversion or priority landing is modelled.
+
+ENERGY SAFETY EXTENSION — NEW SOURCES AND ASSUMPTIONS (27 October 2026)
+SciPy Erlang distribution / ppf (inverse CDF):
+https://docs.scipy.org/doc/scipy-1.16.2/reference/generated/scipy.stats.erlang.html
+This documents the distribution and quantile calculation. It does not prescribe
+an aviation safety percentile. Shape K-1 follows from FIFO capacity and sums of
+exponential service times; K=1 uses a zero wait allowance.
+
+SimPy shared resource primitives, active users and request queues:
+https://simpy.readthedocs.io/en/stable/api_reference/simpy.resources.html
+Supports the implemented FIFO resource/workload mechanism, not aircraft validation.
+
+EU contextual energy-planning provision, UAM.OP.VCA.191:
+https://eur-lex.europa.eu/eli/reg_impl/2024/1111/oj/eng/pdf
+The provision considers usable energy/reserves for planned flight and deviations.
+This is EU context, not a claim of implemented UK law or regulatory compliance.
+It supplies none of the numerical defaults used in this simulation.
+
+New synthetic defaults: holding power 30 kW, queue planning quantile 0.99,
+mission planning margin 10%, maximum forecast charger wait 60 min. Existing 15%
+reserve remains illustrative. No aircraft-specific holding power, calibrated
+failure probability, battery age or structural damage law is asserted.
+The charging forecast includes current jobs and committed inbound plans, places
+prior commitments ahead conservatively, and ignores unknown future commitments.
+It reserves no time slot. The 60-min limit is operational, not a physical reserve.
+The 99% allowance is per landing under model assumptions, not per day or a claim
+of real-world safety. Exponential service is unchanged, so tail failures remain.
+
+
+DEMAND OVERLOAD AND BOOTSTRAP EXTENSION — 8 NOVEMBER 2026
+=======================================================
+NATS - MDM3 Problem (1).pdf, supplied project brief, pages 11–13:
+Page 11 asks for reliable/safe daily throughput; page 12 suggests M/M/1 or M/M/1/K
+for pads and M/M/c/c for parking; page 13 sketches weighted scheduling objectives.
+There is no numerical passenger-arrival rate/law/profile, numerical objective
+weights or overload threshold. The illustrative CP-SAT snippet is not a supplied
+calibration dataset and is not represented as the implemented controller.
+
+Poisson demand mathematics:
+https://www.probabilitycourse.com/chapter11/11_1_2_basic_concepts_of_the_poisson_process.php
+Supports Poisson increments and exponential interarrival equivalence. Our choice
+of that model, uniform route shares, rate grid and two-peak profile is synthetic.
+It does not establish independent Poisson input for actual aircraft operations.
+
+DfT TAG Unit A1.3, May 2026, section 4.4.1, p.16:
+https://assets.publishing.service.gov.uk/media/6a034015e71c4cdf4026baae/tag-unit-a1-3-user-and-provider-impacts.pdf
+Public-transport waiting multiplier two relative to in-vehicle time. This motivates
+a separate eVTOL passenger-time PROXY (2W+V)/N, with limitations on pre-departure
+boarding and post-departure handling categories. It provides no actual monetary
+flight cost, fleet-hour cost, unfinished-trip penalty or stand cost.
+
+Independent replication for terminating simulations:
+https://support.sas.com/documentation/cdl/en/simsug/65561/HTML/default/simsug_data_sect008.htm
+Supports independent output observations across runs even when observations within
+a run are transient and correlated. Ensemble means need no stationary queue law.
+
+Bootstrap with replacement and paired indexing:
+https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html
+The implemented percentile mean bootstrap uses NumPy whole-run resampling and
+5,000 draws; it does not call SciPy's default BCa method. Trajectory bands use
+2,000 whole-run draws and a max-standardised deviation over the displayed grid.
+
+Exact binomial confidence bounds:
+https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbici.htm
+Clopper-Pearson intervals for independent run event indicators. Zero observed
+events has a positive upper bound. Bootstrap intervals for means are approximate.
+
+Project choices: 64 waiting passengers sustained 30 min, net growth >=16/h over
+the previous hour; thresholds are sensitivity-tested. These are operational
+criteria, not sourced safety or comfort limits. All waiting is measured until
+observed departure or run end; no abandonment or lost sales model is fitted.
+Reference penalties 1,200,60,50 and stand penalty zero are retained as uncalibrated
+weights. Their sensitivity grid is illustrative and does not define probabilities.
+No weight is tuned to force an overload result. The 96 seats/hour ceiling follows
+from the chosen timetable, not from a manufacturer or transport-demand source.
+
+FINAL OPERATIONAL OBJECTIVE
+Government Analysis Function, An Introductory Guide to MCDA:
+https://analysisfunction.civilservice.gov.uk/policy-store/an-introductory-guide-to-mcda/
+Supports eliciting preferences over specified changes (swing weights).
+It supplies no numerical eVTOL weights. Balanced weights are each 1/4:
+a declared equal-reference-swing benchmark, not an empirically fitted preference.
+References are 60 minutes (existing waiting target), 8 aircraft, 16 total stands
+and 3 total chargers (original configuration). No NATS approval of these choices
+is claimed. Passenger/fleet/infrastructure priority scenarios are sensitivities.
+The 95% completion/timely targets are project requirements, not regulations.
+There is no abandonment mechanism. A finite aircraft queue is bounded by
+construction; passenger service failure and overload remain separate.

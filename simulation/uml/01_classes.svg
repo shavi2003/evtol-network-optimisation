@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="960" viewBox="0 0 1200 960">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#405768" stroke-width="1.2"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="34" y="58" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#263747">01  |  Core classes: real aircraft queues</text>
+<text x="34" y="94" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="#263747">UML class diagram • Selected fields/methods; passenger and logging records omitted for clarity.</text>
+<rect x="30" y="140" width="290" height="148" rx="0" fill="#ffffff" stroke="#405768" stroke-width="1.4"/>
+<text x="41" y="163" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#263747">ScenarioConfig</text>
+<polyline points="30,174 320,174" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="41" y="195" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">ports, fleet, seats, K</text>
+<text x="41" y="214" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">routes, energy, service mean</text>
+<polyline points="30,230 320,230" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="41" y="252" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">validate(), time()</text>
+<text x="41" y="271" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">network(), demand(), capacities()</text>
+<rect x="450" y="140" width="290" height="148" rx="0" fill="#ffffff" stroke="#405768" stroke-width="1.4"/>
+<text x="461" y="163" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#263747">Simulation</text>
+<polyline points="450,174 740,174" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="461" y="195" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">env, config, aircraft, ports</text>
+<text x="461" y="214" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">routes, flights, passengers</text>
+<polyline points="450,230 740,230" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="461" y="252" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">run(), _schedule()</text>
+<text x="461" y="271" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">_paths(), _demand()</text>
+<rect x="870" y="140" width="290" height="148" rx="0" fill="#ffffff" stroke="#405768" stroke-width="1.4"/>
+<text x="881" y="163" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#263747">Scheduler</text>
+<polyline points="870,174 1160,174" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="881" y="195" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">sim: Simulation</text>
+<polyline points="870,230 1160,230" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="881" y="252" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">requests(), choose_batch()</text>
+<text x="881" y="271" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">due(), run()</text>
+<polyline points="320,208 450,208" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="339" y="193" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#263747">1     config</text>
+<polyline points="740,208 870,208" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="750" y="193" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#263747">1     controller</text>
+<rect x="30" y="440" width="250" height="148" rx="0" fill="#ffffff" stroke="#405768" stroke-width="1.4"/>
+<text x="41" y="463" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#263747">Aircraft</text>
+<polyline points="30,474 280,474" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="41" y="495" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">name, port, busy, SOC</text>
+<text x="41" y="514" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">clearance: Event</text>
+<polyline points="30,530 280,530" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="41" y="552" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">fly(), charge()</text>
+<text x="41" y="571" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">activity(), soc</text>
+<rect x="330" y="440" width="250" height="148" rx="0" fill="#ffffff" stroke="#405768" stroke-width="1.4"/>
+<text x="341" y="463" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#263747">Vertiport</text>
+<polyline points="330,474 580,474" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="341" y="495" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">stands, allocated, chargers</text>
+<text x="341" y="514" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">queue: AircraftPadQueue</text>
+<polyline points="330,530 580,530" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="341" y="552" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">«resource holder»</text>
+<rect x="630" y="440" width="250" height="148" rx="0" fill="#ffffff" stroke="#405768" stroke-width="1.4"/>
+<text x="641" y="463" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#263747">AircraftPadQueue</text>
+<polyline points="630,474 880,474" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="641" y="495" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">K, actual jobs, future permits</text>
+<text x="641" y="514" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">server: Resource(1), tickets</text>
+<polyline points="630,530 880,530" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="641" y="552" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">reserve(), arrive(), _serve()</text>
+<text x="641" y="571" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">statistics(), audit()</text>
+<rect x="930" y="440" width="240" height="148" rx="0" fill="#ffffff" stroke="#405768" stroke-width="1.4"/>
+<text x="941" y="463" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#263747">Flight</text>
+<polyline points="930,474 1170,474" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="941" y="495" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">route, scheduled, status</text>
+<text x="941" y="514" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">preferred / actual aircraft</text>
+<polyline points="930,530 1170,530" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="941" y="552" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">«dataclass record»</text>
+<text x="941" y="571" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">passengers, actual event times</text>
+<polyline points="595,288 595,325 155,325 155,440" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="165" y="344" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#263747">1..* aircraft</text>
+<polyline points="595,288 595,365 455,365 455,440" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="465" y="384" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#263747">1..* ports</text>
+<polyline points="595,288 595,405 1050,405 1050,440" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="1060" y="424" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#263747">0..* flights</text>
+<polyline points="580,514 630,514" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="594" y="496" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#263747">1</text>
+<polyline points="280,555 305,555 305,630 755,630 755,588" fill="none" stroke="#405768" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="339" y="658" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#263747">Aircraft.fly() calls queue.arrive() and waits for ticket.done</text>
+<text x="34" y="717" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">A Flight names its assigned Aircraft (0..1); nominal assignment can be replaced before commitment.</text>
+<rect x="450" y="770" width="310" height="148" rx="0" fill="#ffffff" stroke="#405768" stroke-width="1.4"/>
+<text x="461" y="793" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#263747">SafetyPolicy</text>
+<polyline points="450,804 760,804" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="461" y="825" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">sim, hold_minutes, tentative</text>
+<polyline points="450,860 760,860" fill="none" stroke="#405768" stroke-width="1.4"/>
+<text x="461" y="882" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">assess(), charge_forecast()</text>
+<text x="461" y="901" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">leg_budget(), recovery_path()</text>
+<polyline points="1015,288 1190,288 1190,840 760,840" fill="none" stroke="#405768" stroke-width="1.4" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<text x="874" y="776" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#263747">uses dispatch policy</text>
+</svg>

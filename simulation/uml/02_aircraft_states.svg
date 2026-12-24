@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="830" viewBox="0 0 1260 830">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#405768" stroke-width="1.2"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="34" y="58" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#263747">02  |  Aircraft states: waiting is explicit</text>
+<text x="34" y="94" font-family="Arial,sans-serif" font-size="15" font-weight="normal" fill="#263747">UML state diagram • Selected states; arrows show events/guards. Service is exponential.</text>
+<rect x="40" y="180" width="160" height="60" rx="12" fill="#f4f7f9" stroke="#405768" stroke-width="1.4"/>
+<text x="53" y="207" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#263747">idle</text>
+<rect x="245" y="180" width="160" height="60" rx="12" fill="#f4f7f9" stroke="#405768" stroke-width="1.4"/>
+<text x="258" y="207" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#263747">boarding</text>
+<rect x="450" y="180" width="160" height="60" rx="12" fill="#f4f7f9" stroke="#405768" stroke-width="1.4"/>
+<text x="463" y="207" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#263747">dispatch_wait</text>
+<rect x="655" y="180" width="160" height="60" rx="12" fill="#f4f7f9" stroke="#405768" stroke-width="1.4"/>
+<text x="668" y="207" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#263747">taxi_out</text>
+<rect x="860" y="180" width="160" height="60" rx="12" fill="#f4f7f9" stroke="#405768" stroke-width="1.4"/>
+<text x="873" y="207" font-family="Arial,sans-serif" font-size="12" font-weight="normal" fill="#263747">departure_pad_wait</text>
+<rect x="1065" y="180" width="160" height="60" rx="12" fill="#f4f7f9" stroke="#405768" stroke-width="1.4"/>
+<text x="1078" y="207" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#263747">takeoff</text>
+<polyline points="200,210 245,210" fill="none" stroke="#405768" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="405,210 450,210" fill="none" stroke="#405768" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="610,210 655,210" fill="none" stroke="#405768" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="815,210 860,210" fill="none" stroke="#405768" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="1020,210 1065,210" fill="none" stroke="#405768" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="194" y="160" font-family="Arial,sans-serif" font-size="12" font-weight="normal" fill="#263747">energy + queue checks pass</text>
+<text x="429" y="271" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#263747">clearance → taxi → release/headway wait → actual departure queue → pad granted</text>
+<polyline points="1145,240 1145,380" fill="none" stroke="#405768" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="994" y="336" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#263747">pad service ends</text>
+<rect x="245" y="380" width="160" height="60" rx="12" fill="#f4f7f9" stroke="#405768" stroke-width="1.4"/>
+<text x="258" y="407" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#263747">unloading</text>
+<rect x="450" y="380" width="160" height="60" rx="12" fill="#f4f7f9" stroke="#405768" stroke-width="1.4"/>
+<text x="463" y="407" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#263747">taxi_in</text>
+<rect x="655" y="380" width="160" height="60" rx="12" fill="#f4f7f9" stroke="#405768" stroke-width="1.4"/>
+<text x="668" y="407" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#263747">landing</text>
+<rect x="860" y="380" width="160" height="60" rx="12" fill="#f4f7f9" stroke="#405768" stroke-width="1.4"/>
+<text x="873" y="407" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#263747">arrival_pad_wait</text>
+<rect x="1065" y="380" width="160" height="60" rx="12" fill="#f4f7f9" stroke="#405768" stroke-width="1.4"/>
+<text x="1078" y="407" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#263747">cruise</text>
+<polyline points="1065,410 1020,410" fill="none" stroke="#405768" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="860,410 815,410" fill="none" stroke="#405768" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="655,410 610,410" fill="none" stroke="#405768" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="450,410 405,410" fill="none" stroke="#405768" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="1024" y="475" font-family="Arial,sans-serif" font-size="12" font-weight="normal" fill="#263747">cruise ends</text>
+<text x="664" y="476" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#263747">pad granted / landing service ends</text>
+<polyline points="245,410 20,410 20,210 40,210" fill="none" stroke="#405768" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="44" y="371" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#263747">[no extra delay]</text>
+<rect x="245" y="570" width="170" height="65" rx="12" fill="#f4f7f9" stroke="#405768" stroke-width="1.4"/>
+<text x="258" y="597" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#263747">ground_delay</text>
+<text x="258" y="618" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#263747">(optional)</text>
+<polyline points="325,440 325,570" fill="none" stroke="#405768" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="344" y="511" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#263747">[delay enabled]</text>
+<polyline points="245,600 10,600 10,210 40,210" fill="none" stroke="#405768" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="1065" y="570" width="165" height="65" rx="12" fill="#fff4dc" stroke="#405768" stroke-width="1.4"/>
+<text x="1078" y="597" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#263747">charger_wait</text>
+<rect x="860" y="570" width="165" height="65" rx="12" fill="#fff4dc" stroke="#405768" stroke-width="1.4"/>
+<text x="873" y="597" font-family="Arial,sans-serif" font-size="16" font-weight="normal" fill="#263747">charging</text>
+<polyline points="120,180 120,125 1245,125 1245,602 1230,602" fill="none" stroke="#405768" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="344" y="117" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#263747">[needs energy at equipped port]</text>
+<polyline points="1065,605 1025,605" fill="none" stroke="#405768" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="1029" y="668" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#263747">granted</text>
+<polyline points="860,605 800,605 800,710 30,710 30,210 40,210" fill="none" stroke="#405768" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="254" y="742" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">target SOC reached / release charger → idle</text>
+<text x="34" y="797" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#263747">Initial state: idle. Arrival waiting uses energy. Reaching reserve during holding stops the run.</text>
+</svg>

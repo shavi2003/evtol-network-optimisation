@@ -1,0 +1,31 @@
+FILE ROLES AND EXECUTION ORDER
+=============================
+NATS_Capacity_and_Optimisation_v2_1.ipynb: imports modules, creates configuration, runs illustrative cases,
+loads validated study records, checks scores, renders figures and explains results.
+model.py: ScenarioConfig, aircraft/passenger/flight objects, central scheduler,
+network construction, demand and finite-duration SimPy execution.
+queues.py: actual FIFO finite-capacity aircraft pad service and future permits.
+safety.py: dispatch energy requirement, charger forecast and reserve protection.
+results.py: converts event histories into measurements and verifies conservation.
+mm1k.py: exact local queue theory, transient generator and controlled test harness.
+experiments.py: original small network comparisons and exact queue verification.
+overload.py: shared Poisson arrival construction, backlog histories, sustained
+congestion event and saved whole-run replication groups. weighted_score here is
+historical only; final ranking uses optimisation.calculate_score.
+uncertainty.py: whole-run bootstrap intervals, paired differences, exact event
+probability intervals and trajectory bands. It never reshuffles physical time.
+analyse_overload.py: recomputes statistics from the original saved overload runs.
+optimisation.py: Objective, Requirements, measured outcomes, feasibility,
+dimensionless contributions, joint candidate grid, Pareto filtering and ranking.
+cost_optimiser_integrated.py: public calculate_cost and configurable sweep interface.
+run_final_study.py: bounded screening, optional resource expansion, independent
+confirmation and a fresh fixed-network demand sweep.
+chart_style.py: typography and PNG/PDF/SVG export; writes caption metadata.
+plots.py / overload_plots.py / optimisation_plots.py: presentation only.
+test_*.py: physical invariants, hand-checkable cases, queue formulas, demand,
+uncertainty, score invariance, feasibility and prevention of survivor-only ranking.
+
+A function definition does not run a simulation. Simulation(config).run() does.
+The cost function reads results after a run; it does not change dispatch decisions.
+Raw optimisation runs -> summaries/eligibility -> cost contributions -> plots.
+The notebook checks this chain explicitly before displaying final cost figures.

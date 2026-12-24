@@ -1,0 +1,1000 @@
+{
+  "fingerprint": "5f8b6dabcb1e0abf8450b5b849aba593b7770f4a8b7bc05bab9757ae9389b127",
+  "requirements": {
+    "completion": 0.95,
+    "timely": 0.95,
+    "wait_limit_min": 60.0,
+    "max_utilisation": null,
+    "max_committed_full_fraction": null
+  },
+  "objective": {
+    "wait_reference_min": 60.0,
+    "fleet_reference": 8.0,
+    "stands_reference": 16.0,
+    "chargers_reference": 3.0,
+    "weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "seeds": [
+    70001,
+    70002,
+    70003,
+    70004,
+    70005,
+    70006,
+    70007,
+    70008,
+    70009,
+    70010,
+    70011,
+    70012,
+    70013,
+    70014,
+    70015,
+    70016,
+    70017,
+    70018,
+    70019,
+    70020,
+    70021,
+    70022,
+    70023,
+    70024,
+    70025,
+    70026,
+    70027,
+    70028,
+    70029,
+    70030
+  ],
+  "candidates": [
+    {
+      "id": "baseline_12",
+      "config": {
+        "port_names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "fleet": 8,
+        "seats": 4,
+        "stands_per_port": 4,
+        "chargers_per_port": 1,
+        "pads_per_port": 1,
+        "queue_capacity": 4,
+        "port_overrides": {
+          "A": {
+            "chargers": 2
+          },
+          "B": {
+            "chargers": 0
+          },
+          "D": {
+            "chargers": 0
+          }
+        },
+        "initial_counts": null,
+        "initial_soc": 0.9,
+        "routes_km": null,
+        "default_distance_km": 30,
+        "speed_kmh": 200,
+        "headway_min": 3,
+        "taxi_out_min": 1,
+        "pad_service_mean_min": 1,
+        "taxi_in_min": 1,
+        "board_min_per_passenger": 1,
+        "unload_min_per_passenger": 1,
+        "battery_kwh": 100,
+        "vertical_energy_kwh": 8,
+        "cruise_kwh_per_km": 0.4,
+        "charger_kw": 120,
+        "charging_efficiency": 1,
+        "reserve_soc": 0.15,
+        "charge_trigger_soc": 0.6,
+        "charge_target_soc": 0.9,
+        "holding_kw": 30,
+        "holding_quantile": 0.99,
+        "mission_energy_margin": 0.1,
+        "max_charger_wait_min": 60,
+        "total_demand_per_hour": 12,
+        "demand_per_hour": null,
+        "demand_mode": "poisson",
+        "timetable_interval_min": 30,
+        "service_intervals_min": {},
+        "first_departure_min": 10,
+        "max_assignment_delay_min": 30,
+        "decision_interval_min": 0.5,
+        "ground_delay_mean_min": 0,
+        "demand_stop_min": 600,
+        "horizon_min": 720,
+        "time_scale_min": 10,
+        "length_scale_km": 30,
+        "seed": 42,
+        "wait_target_min": 60,
+        "served_target": 0.95,
+        "timely_target": 0.95,
+        "costs": null
+      },
+      "summary": {
+        "n": 30,
+        "eligible": false,
+        "reasons": [
+          "timely below 95%"
+        ],
+        "metrics": {
+          "completion": {
+            "mean": 0.993443782947467,
+            "low": 0.9897890779438465,
+            "high": 0.9965922756118297,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.9704219566840926,
+            "prediction_high": 1.0
+          },
+          "timely": {
+            "mean": 0.9345230970745687,
+            "low": 0.9230063967675867,
+            "high": 0.9452959415967004,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.8628199470432479,
+            "prediction_high": 0.9739756158873806
+          },
+          "mean_observed_wait_min": {
+            "mean": 27.834215963353,
+            "low": 26.908230975832986,
+            "high": 28.89864003452432,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 24.032181271835665,
+            "prediction_high": 34.28700209763387
+          },
+          "max_utilisation": {
+            "mean": 0.6330371869852275,
+            "low": 0.6113425769935037,
+            "high": 0.6580234433714767,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.5448225814638863,
+            "prediction_high": 0.7823133054267721
+          },
+          "max_committed_full_fraction": {
+            "mean": 0.00990720880311387,
+            "low": 0.007984052673176341,
+            "high": 0.011838585930501305,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.0,
+            "prediction_high": 0.018433015817319036
+          },
+          "peak_backlog": {
+            "mean": 12.666666666666666,
+            "low": 11.833333333333334,
+            "high": 13.566666666666666,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 9.725,
+            "prediction_high": 18.0
+          },
+          "final_backlog": {
+            "mean": 0.7666666666666667,
+            "low": 0.4,
+            "high": 1.2,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.0,
+            "prediction_high": 3.2749999999999986
+          }
+        },
+        "score": {
+          "mean": 0.8659758998473043,
+          "low": 0.8621176290659709,
+          "high": 0.8704110001438513,
+          "n": 30,
+          "resamples": 2000,
+          "method": "whole-run percentile bootstrap",
+          "prediction_low": 0.8501340886326486,
+          "prediction_high": 0.8928625087401412
+        },
+        "safety": {
+          "probability": 0.0,
+          "low": 0.0,
+          "high": 0.11570330822202742,
+          "events": 0,
+          "n": 30,
+          "method": "Clopper-Pearson exact binomial"
+        },
+        "overload": {
+          "probability": 0.0,
+          "low": 0.0,
+          "high": 0.11570330822202742,
+          "events": 0,
+          "n": 30,
+          "method": "Clopper-Pearson exact binomial"
+        },
+        "assessment": "confirmation",
+        "normalised": {
+          "wait": 0.4639035993892168,
+          "fleet": 1.0,
+          "stands": 1.0,
+          "chargers": 1.0
+        },
+        "contributions": {
+          "wait": 0.1159758998473042,
+          "fleet": 0.25,
+          "stands": 0.25,
+          "chargers": 0.25
+        }
+      }
+    },
+    {
+      "id": "baseline_24",
+      "config": {
+        "port_names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "fleet": 8,
+        "seats": 4,
+        "stands_per_port": 4,
+        "chargers_per_port": 1,
+        "pads_per_port": 1,
+        "queue_capacity": 4,
+        "port_overrides": {
+          "A": {
+            "chargers": 2
+          },
+          "B": {
+            "chargers": 0
+          },
+          "D": {
+            "chargers": 0
+          }
+        },
+        "initial_counts": null,
+        "initial_soc": 0.9,
+        "routes_km": null,
+        "default_distance_km": 30,
+        "speed_kmh": 200,
+        "headway_min": 3,
+        "taxi_out_min": 1,
+        "pad_service_mean_min": 1,
+        "taxi_in_min": 1,
+        "board_min_per_passenger": 1,
+        "unload_min_per_passenger": 1,
+        "battery_kwh": 100,
+        "vertical_energy_kwh": 8,
+        "cruise_kwh_per_km": 0.4,
+        "charger_kw": 120,
+        "charging_efficiency": 1,
+        "reserve_soc": 0.15,
+        "charge_trigger_soc": 0.6,
+        "charge_target_soc": 0.9,
+        "holding_kw": 30,
+        "holding_quantile": 0.99,
+        "mission_energy_margin": 0.1,
+        "max_charger_wait_min": 60,
+        "total_demand_per_hour": 24,
+        "demand_per_hour": null,
+        "demand_mode": "poisson",
+        "timetable_interval_min": 30,
+        "service_intervals_min": {},
+        "first_departure_min": 10,
+        "max_assignment_delay_min": 30,
+        "decision_interval_min": 0.5,
+        "ground_delay_mean_min": 0,
+        "demand_stop_min": 600,
+        "horizon_min": 720,
+        "time_scale_min": 10,
+        "length_scale_km": 30,
+        "seed": 42,
+        "wait_target_min": 60,
+        "served_target": 0.95,
+        "timely_target": 0.95,
+        "costs": null
+      },
+      "summary": {
+        "n": 30,
+        "eligible": false,
+        "reasons": [
+          "timely below 95%"
+        ],
+        "metrics": {
+          "completion": {
+            "mean": 0.9964274047930466,
+            "low": 0.9941700062057536,
+            "high": 0.9985028580043189,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.9816308503506133,
+            "prediction_high": 1.0
+          },
+          "timely": {
+            "mean": 0.8956501321892419,
+            "low": 0.8833081927689831,
+            "high": 0.9079356627910172,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.8292738620163778,
+            "prediction_high": 0.9569795719844358
+          },
+          "mean_observed_wait_min": {
+            "mean": 33.05073066090431,
+            "low": 31.983467388355756,
+            "high": 34.01983158405379,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 27.324645124602835,
+            "prediction_high": 37.60246940372192
+          },
+          "max_utilisation": {
+            "mean": 0.8067668939647419,
+            "low": 0.7888509336917122,
+            "high": 0.8244828033319838,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.7270837300641811,
+            "prediction_high": 0.9021346667404453
+          },
+          "max_committed_full_fraction": {
+            "mean": 0.012784733609894091,
+            "low": 0.010065165650626975,
+            "high": 0.015984493165807644,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.0016129850111988046,
+            "prediction_high": 0.03165755267503561
+          },
+          "peak_backlog": {
+            "mean": 23.9,
+            "low": 22.9,
+            "high": 24.9,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 19.725,
+            "prediction_high": 29.549999999999997
+          },
+          "final_backlog": {
+            "mean": 0.8666666666666667,
+            "low": 0.36666666666666664,
+            "high": 1.4,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.0,
+            "prediction_high": 4.274999999999999
+          }
+        },
+        "score": {
+          "mean": 0.8877113777537678,
+          "low": 0.8832644474514822,
+          "high": 0.8917492982668908,
+          "n": 30,
+          "resamples": 2000,
+          "method": "whole-run percentile bootstrap",
+          "prediction_low": 0.8638526880191785,
+          "prediction_high": 0.9066769558488413
+        },
+        "safety": {
+          "probability": 0.0,
+          "low": 0.0,
+          "high": 0.11570330822202742,
+          "events": 0,
+          "n": 30,
+          "method": "Clopper-Pearson exact binomial"
+        },
+        "overload": {
+          "probability": 0.0,
+          "low": 0.0,
+          "high": 0.11570330822202742,
+          "events": 0,
+          "n": 30,
+          "method": "Clopper-Pearson exact binomial"
+        },
+        "assessment": "confirmation",
+        "normalised": {
+          "wait": 0.5508455110150717,
+          "fleet": 1.0,
+          "stands": 1.0,
+          "chargers": 1.0
+        },
+        "contributions": {
+          "wait": 0.13771137775376793,
+          "fleet": 0.25,
+          "stands": 0.25,
+          "chargers": 0.25
+        }
+      }
+    },
+    {
+      "id": "baseline_36",
+      "config": {
+        "port_names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "fleet": 8,
+        "seats": 4,
+        "stands_per_port": 4,
+        "chargers_per_port": 1,
+        "pads_per_port": 1,
+        "queue_capacity": 4,
+        "port_overrides": {
+          "A": {
+            "chargers": 2
+          },
+          "B": {
+            "chargers": 0
+          },
+          "D": {
+            "chargers": 0
+          }
+        },
+        "initial_counts": null,
+        "initial_soc": 0.9,
+        "routes_km": null,
+        "default_distance_km": 30,
+        "speed_kmh": 200,
+        "headway_min": 3,
+        "taxi_out_min": 1,
+        "pad_service_mean_min": 1,
+        "taxi_in_min": 1,
+        "board_min_per_passenger": 1,
+        "unload_min_per_passenger": 1,
+        "battery_kwh": 100,
+        "vertical_energy_kwh": 8,
+        "cruise_kwh_per_km": 0.4,
+        "charger_kw": 120,
+        "charging_efficiency": 1,
+        "reserve_soc": 0.15,
+        "charge_trigger_soc": 0.6,
+        "charge_target_soc": 0.9,
+        "holding_kw": 30,
+        "holding_quantile": 0.99,
+        "mission_energy_margin": 0.1,
+        "max_charger_wait_min": 60,
+        "total_demand_per_hour": 36,
+        "demand_per_hour": null,
+        "demand_mode": "poisson",
+        "timetable_interval_min": 30,
+        "service_intervals_min": {},
+        "first_departure_min": 10,
+        "max_assignment_delay_min": 30,
+        "decision_interval_min": 0.5,
+        "ground_delay_mean_min": 0,
+        "demand_stop_min": 600,
+        "horizon_min": 720,
+        "time_scale_min": 10,
+        "length_scale_km": 30,
+        "seed": 42,
+        "wait_target_min": 60,
+        "served_target": 0.95,
+        "timely_target": 0.95,
+        "costs": null
+      },
+      "summary": {
+        "n": 30,
+        "eligible": false,
+        "reasons": [
+          "timely below 95%"
+        ],
+        "metrics": {
+          "completion": {
+            "mean": 0.9861986702568667,
+            "low": 0.9812985494799434,
+            "high": 0.9905959888505349,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.9577868852459016,
+            "prediction_high": 1.0
+          },
+          "timely": {
+            "mean": 0.7438927226386897,
+            "low": 0.7305714010647845,
+            "high": 0.7582754473035415,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.6809027777777777,
+            "prediction_high": 0.8264401602988094
+          },
+          "mean_observed_wait_min": {
+            "mean": 52.91052040295661,
+            "low": 50.238112332611855,
+            "high": 55.838079809267974,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 38.56824957496366,
+            "prediction_high": 66.26711114150113
+          },
+          "max_utilisation": {
+            "mean": 0.8446210386687227,
+            "low": 0.8263131901799925,
+            "high": 0.8628493915227812,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.7552711580829393,
+            "prediction_high": 0.9188125
+          },
+          "max_committed_full_fraction": {
+            "mean": 0.010566458552564507,
+            "low": 0.00839884939624014,
+            "high": 0.013041886869644973,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.002895610899874281,
+            "prediction_high": 0.027620644702402934
+          },
+          "peak_backlog": {
+            "mean": 48.06666666666667,
+            "low": 45.46666666666667,
+            "high": 50.567499999999995,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 35.45,
+            "prediction_high": 59.824999999999996
+          },
+          "final_backlog": {
+            "mean": 4.333333333333333,
+            "low": 2.8,
+            "high": 6.033333333333333,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.0,
+            "prediction_high": 15.274999999999999
+          }
+        },
+        "score": {
+          "mean": 0.970460501678986,
+          "low": 0.9593254680525495,
+          "high": 0.9826586658719498,
+          "n": 30,
+          "resamples": 2000,
+          "method": "whole-run percentile bootstrap",
+          "prediction_low": 0.9107010398956819,
+          "prediction_high": 1.026112963089588
+        },
+        "safety": {
+          "probability": 0.0,
+          "low": 0.0,
+          "high": 0.11570330822202742,
+          "events": 0,
+          "n": 30,
+          "method": "Clopper-Pearson exact binomial"
+        },
+        "overload": {
+          "probability": 0.0,
+          "low": 0.0,
+          "high": 0.11570330822202742,
+          "events": 0,
+          "n": 30,
+          "method": "Clopper-Pearson exact binomial"
+        },
+        "assessment": "confirmation",
+        "normalised": {
+          "wait": 0.8818420067159434,
+          "fleet": 1.0,
+          "stands": 1.0,
+          "chargers": 1.0
+        },
+        "contributions": {
+          "wait": 0.22046050167898584,
+          "fleet": 0.25,
+          "stands": 0.25,
+          "chargers": 0.25
+        }
+      }
+    },
+    {
+      "id": "baseline_48",
+      "config": {
+        "port_names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "fleet": 8,
+        "seats": 4,
+        "stands_per_port": 4,
+        "chargers_per_port": 1,
+        "pads_per_port": 1,
+        "queue_capacity": 4,
+        "port_overrides": {
+          "A": {
+            "chargers": 2
+          },
+          "B": {
+            "chargers": 0
+          },
+          "D": {
+            "chargers": 0
+          }
+        },
+        "initial_counts": null,
+        "initial_soc": 0.9,
+        "routes_km": null,
+        "default_distance_km": 30,
+        "speed_kmh": 200,
+        "headway_min": 3,
+        "taxi_out_min": 1,
+        "pad_service_mean_min": 1,
+        "taxi_in_min": 1,
+        "board_min_per_passenger": 1,
+        "unload_min_per_passenger": 1,
+        "battery_kwh": 100,
+        "vertical_energy_kwh": 8,
+        "cruise_kwh_per_km": 0.4,
+        "charger_kw": 120,
+        "charging_efficiency": 1,
+        "reserve_soc": 0.15,
+        "charge_trigger_soc": 0.6,
+        "charge_target_soc": 0.9,
+        "holding_kw": 30,
+        "holding_quantile": 0.99,
+        "mission_energy_margin": 0.1,
+        "max_charger_wait_min": 60,
+        "total_demand_per_hour": 48,
+        "demand_per_hour": null,
+        "demand_mode": "poisson",
+        "timetable_interval_min": 30,
+        "service_intervals_min": {},
+        "first_departure_min": 10,
+        "max_assignment_delay_min": 30,
+        "decision_interval_min": 0.5,
+        "ground_delay_mean_min": 0,
+        "demand_stop_min": 600,
+        "horizon_min": 720,
+        "time_scale_min": 10,
+        "length_scale_km": 30,
+        "seed": 42,
+        "wait_target_min": 60,
+        "served_target": 0.95,
+        "timely_target": 0.95,
+        "costs": null
+      },
+      "summary": {
+        "n": 30,
+        "eligible": false,
+        "reasons": [
+          "completion below 95%",
+          "timely below 95%"
+        ],
+        "metrics": {
+          "completion": {
+            "mean": 0.9247862472247146,
+            "low": 0.9144554139945589,
+            "high": 0.9350719308603518,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.8758212502571984,
+            "prediction_high": 0.9755212855241071
+          },
+          "timely": {
+            "mean": 0.5958823067595582,
+            "low": 0.5744614528914971,
+            "high": 0.6161241700598302,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.4877328746657975,
+            "prediction_high": 0.6872239375668578
+          },
+          "mean_observed_wait_min": {
+            "mean": 84.71809863054672,
+            "low": 80.68930001644543,
+            "high": 88.82209472785931,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 67.49655342057497,
+            "prediction_high": 104.02888568450473
+          },
+          "max_utilisation": {
+            "mean": 0.8257421767692122,
+            "low": 0.8053543759690601,
+            "high": 0.8445356285670824,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.7064934922888926,
+            "prediction_high": 0.8939583333333334
+          },
+          "max_committed_full_fraction": {
+            "mean": 0.011351869782519685,
+            "low": 0.009456481133697552,
+            "high": 0.013411743180279243,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.002699167341330846,
+            "prediction_high": 0.021568368355699693
+          },
+          "peak_backlog": {
+            "mean": 96.46666666666667,
+            "low": 90.43166666666667,
+            "high": 102.70083333333334,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 68.35,
+            "prediction_high": 123.64999999999999
+          },
+          "final_backlog": {
+            "mean": 32.233333333333334,
+            "low": 27.166666666666668,
+            "high": 37.20083333333333,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 9.975000000000001,
+            "prediction_high": 56.55
+          }
+        },
+        "score": {
+          "mean": 1.102992077627278,
+          "low": 1.0862054167351893,
+          "high": 1.1200920613660805,
+          "n": 30,
+          "resamples": 2000,
+          "method": "whole-run percentile bootstrap",
+          "prediction_low": 1.0312356392523958,
+          "prediction_high": 1.1834536903521031
+        },
+        "safety": {
+          "probability": 0.0,
+          "low": 0.0,
+          "high": 0.11570330822202742,
+          "events": 0,
+          "n": 30,
+          "method": "Clopper-Pearson exact binomial"
+        },
+        "overload": {
+          "probability": 0.7666666666666667,
+          "low": 0.5771634770217805,
+          "high": 0.9006621350419798,
+          "events": 23,
+          "n": 30,
+          "method": "Clopper-Pearson exact binomial"
+        },
+        "assessment": "confirmation",
+        "normalised": {
+          "wait": 1.4119683105091114,
+          "fleet": 1.0,
+          "stands": 1.0,
+          "chargers": 1.0
+        },
+        "contributions": {
+          "wait": 0.35299207762727786,
+          "fleet": 0.25,
+          "stands": 0.25,
+          "chargers": 0.25
+        }
+      }
+    },
+    {
+      "id": "baseline_72",
+      "config": {
+        "port_names": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "fleet": 8,
+        "seats": 4,
+        "stands_per_port": 4,
+        "chargers_per_port": 1,
+        "pads_per_port": 1,
+        "queue_capacity": 4,
+        "port_overrides": {
+          "A": {
+            "chargers": 2
+          },
+          "B": {
+            "chargers": 0
+          },
+          "D": {
+            "chargers": 0
+          }
+        },
+        "initial_counts": null,
+        "initial_soc": 0.9,
+        "routes_km": null,
+        "default_distance_km": 30,
+        "speed_kmh": 200,
+        "headway_min": 3,
+        "taxi_out_min": 1,
+        "pad_service_mean_min": 1,
+        "taxi_in_min": 1,
+        "board_min_per_passenger": 1,
+        "unload_min_per_passenger": 1,
+        "battery_kwh": 100,
+        "vertical_energy_kwh": 8,
+        "cruise_kwh_per_km": 0.4,
+        "charger_kw": 120,
+        "charging_efficiency": 1,
+        "reserve_soc": 0.15,
+        "charge_trigger_soc": 0.6,
+        "charge_target_soc": 0.9,
+        "holding_kw": 30,
+        "holding_quantile": 0.99,
+        "mission_energy_margin": 0.1,
+        "max_charger_wait_min": 60,
+        "total_demand_per_hour": 72,
+        "demand_per_hour": null,
+        "demand_mode": "poisson",
+        "timetable_interval_min": 30,
+        "service_intervals_min": {},
+        "first_departure_min": 10,
+        "max_assignment_delay_min": 30,
+        "decision_interval_min": 0.5,
+        "ground_delay_mean_min": 0,
+        "demand_stop_min": 600,
+        "horizon_min": 720,
+        "time_scale_min": 10,
+        "length_scale_km": 30,
+        "seed": 42,
+        "wait_target_min": 60,
+        "served_target": 0.95,
+        "timely_target": 0.95,
+        "costs": null
+      },
+      "summary": {
+        "n": 30,
+        "eligible": false,
+        "reasons": [
+          "completion below 95%",
+          "timely below 95%"
+        ],
+        "metrics": {
+          "completion": {
+            "mean": 0.7483025490844367,
+            "low": 0.7390502848597637,
+            "high": 0.7579901885896799,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.7099847331311143,
+            "prediction_high": 0.7999393814822794
+          },
+          "timely": {
+            "mean": 0.3137824198676934,
+            "low": 0.2914382721387407,
+            "high": 0.33382186590504226,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.19044266431675,
+            "prediction_high": 0.4128404268842654
+          },
+          "mean_observed_wait_min": {
+            "mean": 155.8738905900009,
+            "low": 152.47136565888232,
+            "high": 159.24043822827088,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 140.3677260526007,
+            "prediction_high": 171.769063905953
+          },
+          "max_utilisation": {
+            "mean": 0.8036392515693502,
+            "low": 0.7822607749599458,
+            "high": 0.8242020530197424,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.7029046602195038,
+            "prediction_high": 0.8960406674245968
+          },
+          "max_committed_full_fraction": {
+            "mean": 0.015944420372458017,
+            "low": 0.013180666835242837,
+            "high": 0.018749229924808437,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 0.0032253526486927787,
+            "prediction_high": 0.03121612674379972
+          },
+          "peak_backlog": {
+            "mean": 264.7,
+            "low": 255.5325,
+            "high": 273.43583333333333,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 220.15,
+            "prediction_high": 300.925
+          },
+          "final_backlog": {
+            "mean": 170.03333333333333,
+            "low": 161.73333333333332,
+            "high": 178.23333333333332,
+            "n": 30,
+            "resamples": 2000,
+            "method": "whole-run percentile bootstrap",
+            "prediction_low": 127.175,
+            "prediction_high": 203.275
+          }
+        },
+        "score": {
+          "mean": 1.3994745441250038,
+          "low": 1.3852973569120097,
+          "high": 1.4135018259511292,
+          "n": 30,
+          "resamples": 2000,
+          "method": "whole-run percentile bootstrap",
+          "prediction_low": 1.3348655252191695,
+          "prediction_high": 1.4657044329414708
+        },
+        "safety": {
+          "probability": 0.0,
+          "low": 0.0,
+          "high": 0.11570330822202742,
+          "events": 0,
+          "n": 30,
+          "method": "Clopper-Pearson exact binomial"
+        },
+        "overload": {
+          "probability": 1.0,
+          "low": 0.8842966917779725,
+          "high": 1.0,
+          "events": 30,
+          "n": 30,
+          "method": "Clopper-Pearson exact binomial"
+        },
+        "assessment": "confirmation",
+        "normalised": {
+          "wait": 2.5978981765000158,
+          "fleet": 1.0,
+          "stands": 1.0,
+          "chargers": 1.0
+        },
+        "contributions": {
+          "wait": 0.6494745441250039,
+          "fleet": 0.25,
+          "stands": 0.25,
+          "chargers": 0.25
+        }
+      }
+    }
+  ],
+  "pareto": [],
+  "rankings": {
+    "balanced": [],
+    "passenger_priority": [],
+    "fleet_priority": [],
+    "infrastructure_priority": []
+  }
+}
